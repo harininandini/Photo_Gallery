@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Photo Gallery</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; background: #111; color: #f0f0f0; }
+
+    header {
+      background: #111; text-align: center;
+      padding: 50px 20px 30px;
+      border-bottom: 1px solid #222;
+    }
+    header h1 { font-size: 2.5rem; font-weight: 800; letter-spacing: -0.02em; }
+    header h1 span { color: #f59e0b; }
+    header p { color: #6b7280; margin-top: 8px; font-size: 0.95rem; }
+
+    .filter-bar {
+      display: flex; justify-content: center; gap: 12px;
+      padding: 24px 20px; flex-wrap: wrap;
+    }
+    .filter-btn {
+      background: #1f1f1f; border: 1px solid #333;
+      color: #e0e0e0; padding: 8px 20px; border-radius: 30px;
+      cursor: pointer; font-size: 0.85rem; transition: all 0.2s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: #f59e0b; color: #111; border-color: #f59e0b; font-weight: 600;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+      padding: 0 24px 60px;
+      max-width: 1200px; margin: 0 auto;
+    }
+
+    .photo-card {
+      position: relative; border-radius: 12px; overflow: hidden;
+      aspect-ratio: 4/3; cursor: pointer;
+      background: #1f1f1f;
+    }
+    .photo-card .emoji-thumb {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 64px;
+      transition: transform 0.3s;
+    }
+    .photo-card:hover .emoji-thumb { transform: scale(1.08); }
+
+    .photo-card .overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 50%);
+      opacity: 0; transition: opacity 0.3s;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 20px;
+    }
+    .photo-card:hover .overlay { opacity: 1; }
+    .overlay h3 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+    .overlay p { font-size: 0.8rem; color: #d1d5db; }
+    .overlay .tag {
+      display: inline-block; background: #f59e0b; color: #111;
+      padding: 3px 10px; border-radius: 4px; font-size: 0.7rem;
+      font-weight: 700; margin-bottom: 8px;
+    }
+
+    /* backgrounds for cards */
+    .bg1 { background: linear-gradient(135deg, #1a1a2e, #16213e); }
+    .bg2 { background: linear-gradient(135deg, #0d1b2a, #1b4332); }
+    .bg3 { background: linear-gradient(135deg, #2d1b69, #1e1b4b); }
+    .bg4 { background: linear-gradient(135deg, #7f1d1d, #450a0a); }
+    .bg5 { background: linear-gradient(135deg, #064e3b, #065f46); }
+    .bg6 { background: linear-gradient(135deg, #1e3a5f, #1e4a8f); }
+    .bg7 { background: linear-gradient(135deg, #78350f, #92400e); }
+    .bg8 { background: linear-gradient(135deg, #312e81, #4c1d95); }
+    .bg9 { background: linear-gradient(135deg, #134e4a, #0f766e); }
+
+    footer {
+      background: #0a0a0a; text-align: center;
+      padding: 20px; color: #4b5563; font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Photo <span>Gallery</span></h1>
+  <p>A curated collection of beautiful moments and scenes</p>
+</header>
+
+<div class="filter-bar">
+  <button class="filter-btn active">All</button>
+  <button class="filter-btn">Nature</button>
+  <button class="filter-btn">City</button>
+  <button class="filter-btn">Animals</button>
+  <button class="filter-btn">Travel</button>
+</div>
+
+<div class="gallery">
+  <div class="photo-card bg1">
+    <div class="emoji-thumb">🌃</div>
+    <div class="overlay">
+      <span class="tag">City</span>
+      <h3>Night Skyline</h3>
+      <p>The city that never sleeps</p>
+    </div>
+  </div>
+  <div class="photo-card bg2">
+    <div class="emoji-thumb">🌲</div>
+    <div class="overlay">
+      <span class="tag">Nature</span>
+      <h3>Forest Trail</h3>
+      <p>Deep in the emerald woods</p>
+    </div>
+  </div>
+  <div class="photo-card bg3">
+    <div class="emoji-thumb">🦋</div>
+    <div class="overlay">
+      <span class="tag">Animals</span>
+      <h3>Butterfly</h3>
+      <p>Graceful wings at rest</p>
+    </div>
+  </div>
+  <div class="photo-card bg4">
+    <div class="emoji-thumb">🌅</div>
+    <div class="overlay">
+      <span class="tag">Nature</span>
+      <h3>Sunset Glow</h3>
+      <p>Golden hour magic</p>
+    </div>
+  </div>
+  <div class="photo-card bg5">
+    <div class="emoji-thumb">🌿</div>
+    <div class="overlay">
+      <span class="tag">Nature</span>
+      <h3>Tropical Leaf</h3>
+      <p>Lush rainforest vibes</p>
+    </div>
+  </div>
+  <div class="photo-card bg6">
+    <div class="emoji-thumb">🗼</div>
+    <div class="overlay">
+      <span class="tag">Travel</span>
+      <h3>City Landmark</h3>
+      <p>Iconic architecture up close</p>
+    </div>
+  </div>
+  <div class="photo-card bg7">
+    <div class="emoji-thumb">🦁</div>
+    <div class="overlay">
+      <span class="tag">Animals</span>
+      <h3>The Lion</h3>
+      <p>King of the savanna</p>
+    </div>
+  </div>
+  <div class="photo-card bg8">
+    <div class="emoji-thumb">🏔️</div>
+    <div class="overlay">
+      <span class="tag">Travel</span>
+      <h3>Mountain Peak</h3>
+      <p>Above the clouds</p>
+    </div>
+  </div>
+  <div class="photo-card bg9">
+    <div class="emoji-thumb">🐢</div>
+    <div class="overlay">
+      <span class="tag">Animals</span>
+      <h3>Sea Turtle</h3>
+      <p>Gentle ocean wanderer</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>&copy; 2025 Photo Gallery · Built with HTML & CSS</p>
+</footer>
+
+</body>
+</html>
